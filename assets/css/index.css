@@ -1,0 +1,396 @@
+/* =========================================================
+   Moon Phases — Night Theme (index.css)
+   ---------------------------------------------------------
+   - Bootstrap-friendly : only light overrides
+   - Parallax-ready     : [data-parallax] layers
+   - A11y               : high contrast, reduced motion support
+   ========================================================= */
+
+/* -----------------------------
+   CSS Variables
+------------------------------*/
+:root{
+  --night-0:#000814;     /* deep space */
+  --night-1:#001d3d;     /* navy */
+  --night-2:#0a2540;     /* indigo tint */
+  --night-3:#14213d;     /* slate blue */
+  --moon-0:#e6eef9;      /* moonlight */
+  --moon-1:#cdd8e6;      /* dim moonlight */
+  --accent-0:#7c8cff;    /* starlight violet */
+  --accent-1:#9ad0ff;    /* icy blue */
+  --muted-80:rgba(255,255,255,.8);
+  --muted-60:rgba(255,255,255,.6);
+  --muted-30:rgba(255,255,255,.3);
+
+  --ring:0 0 0 .125rem rgba(124,140,255,.35);
+  --shadow-soft:0 10px 30px rgba(0,0,0,.35), 0 0 80px rgba(124,140,255,.08) inset;
+  --shadow-glow:0 0 0 1px rgba(255,255,255,.04), 0 20px 40px rgba(0,0,0,.45), 0 0 120px rgba(154,208,255,.10) inset;
+
+  --radius-lg:20px;
+  --radius-xl:28px;
+
+  --space-1:.5rem;
+  --space-2:1rem;
+  --space-3:1.5rem;
+  --space-4:2rem;
+  --space-5:3rem;
+  --space-6:4.5rem;
+}
+
+/* -----------------------------
+   Global
+------------------------------*/
+html,body{
+  background: radial-gradient(1200px 800px at 70% -10%, rgba(124,140,255,.15), transparent 60%),
+              radial-gradient(900px 700px at 10% -20%, rgba(154,208,255,.12), transparent 55%),
+              linear-gradient(180deg, var(--night-0), var(--night-1) 65%, var(--night-2));
+  color: var(--moon-0);
+}
+
+.bg-night{ background: transparent; }
+.text-light{ color: var(--moon-0)!important; }
+.text-muted-80{ color: var(--muted-80)!important; }
+.border-muted-20{ border-color: rgba(255,255,255,.2)!important; }
+
+img{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+/* Smooth edges */
+.rounded-4{ border-radius: var(--radius-xl)!important; }
+
+/* -----------------------------
+   Navbar
+------------------------------*/
+.navbar{
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  transition: backdrop-filter .3s ease, background-color .3s ease;
+}
+.backdrop-blur{
+  backdrop-filter: saturate(140%) blur(8px);
+  background: rgba(10, 20, 40, .35);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.navbar .brand-title{ letter-spacing:.5px; font-weight:700; }
+
+/* -----------------------------
+   Sections + spacing
+------------------------------*/
+#hero{ position:relative; }
+#phases, #about{ padding-top: var(--space-6); padding-bottom: var(--space-6); }
+
+.section-title{
+  font-weight: 800;
+  letter-spacing: .3px;
+  text-shadow: 0 2px 24px rgba(124,140,255,.25);
+}
+
+/* -----------------------------
+   Stars & Nebula layers
+   (Purely decorative)
+------------------------------*/
+.stars-layer, .nebula-layer{
+  position:absolute; inset:0; pointer-events:none;
+}
+.stars-layer{
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 80% 40%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 70%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,.7) 50%, transparent 51%);
+  background-repeat: repeat;
+  background-size: 600px 600px, 700px 700px, 800px 800px, 1000px 1000px, 1200px 1200px;
+  animation: twinkle 12s linear infinite;
+  opacity:.7;
+}
+.nebula-layer{
+  background:
+    radial-gradient(600px 300px at 20% 15%, rgba(124,140,255,.18), transparent 60%),
+    radial-gradient(700px 380px at 80% -10%, rgba(154,208,255,.15), transparent 65%);
+  mix-blend-mode: screen;
+  animation: drift 40s linear infinite;
+}
+@keyframes twinkle{
+  0%{ transform: translate3d(0,0,0); }
+  100%{ transform: translate3d(-10px,-20px,0); }
+}
+@keyframes drift{
+  0%{ transform: translate3d(0,0,0) scale(1); }
+  50%{ transform: translate3d(0,-5px,0) scale(1.02); }
+  100%{ transform: translate3d(0,0,0) scale(1); }
+}
+
+/* Optional parallax hook (no JS required; small optical shift) */
+[data-parallax]{ transform: translateZ(0); }
+
+/* -----------------------------
+   Hero area
+------------------------------*/
+.hero-title{
+  line-height: 1.05;
+  text-shadow: 0 6px 40px rgba(0,0,0,.7), 0 0 80px rgba(154,208,255,.15);
+}
+.hero-tagline{
+  font-size: 1.15rem;
+  color: var(--muted-80);
+  max-width: 48ch;
+}
+
+/* Phase strip */
+.hero-strip{
+  display:grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items:center;
+}
+.hero-moon{
+  margin:0;
+  background: radial-gradient(180px 160px at 55% 45%, rgba(255,255,255,.08), rgba(124,140,255,.05) 60%, transparent 65%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: .75rem;
+  transition: transform .6s ease, box-shadow .6s ease;
+}
+.hero-moon img{
+  border-radius: calc(var(--radius-lg) - 6px);
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.45));
+}
+.hero-moon:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.5), 0 0 100px rgba(124,140,255,.12) inset;
+}
+
+/* Fade floor */
+.hero-fade{
+  position:absolute; left:0; right:0; bottom:-1px; height: 140px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.35), var(--night-1));
+}
+
+/* -----------------------------
+   Buttons
+------------------------------*/
+.btn-moon{
+  --bs-btn-color:#0a1020;
+  --bs-btn-bg: linear-gradient(180deg, var(--accent-1), var(--accent-0));
+  --bs-btn-border-color: rgba(255,255,255,.1);
+  --bs-btn-hover-bg: linear-gradient(180deg, var(--accent-1), #6f7fff);
+  --bs-btn-hover-border-color: rgba(255,255,255,.2);
+  --bs-btn-focus-shadow-rgb: 124,140,255;
+  border:1px solid var(--bs-btn-border-color);
+  box-shadow: 0 8px 22px rgba(124,140,255,.25);
+}
+.btn-moon:focus-visible{ outline: none; box-shadow: var(--ring); }
+.btn-outline-light{ border-color: rgba(255,255,255,.35); }
+
+/* -----------------------------
+   Phase tiles (overview grid)
+------------------------------*/
+.phase-tile{
+  border:1px solid rgba(255,255,255,.08);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border-radius: var(--radius-xl);
+  overflow:hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.phase-tile .card-img-top{
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.02);
+}
+.phase-tile .card-body{
+  padding: 1rem 1rem 1.1rem;
+}
+.phase-tile:hover{
+  transform: translateY(-6px);
+  border-color: rgba(154,208,255,.35);
+  box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 120px rgba(154,208,255,.12) inset;
+}
+
+/* -----------------------------
+   About figure
+------------------------------*/
+.shadow-glow{
+  box-shadow: var(--shadow-glow);
+}
+
+/* -----------------------------
+   Footer
+------------------------------*/
+footer{
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.2));
+}
+footer small{ color: var(--muted-60); }
+[data-year]::after{ content: attr(data-year); }
+
+/* -----------------------------
+   Helpers
+------------------------------*/
+.min-vh-100{ min-height: 100vh!important; }
+.py-6{ padding-top: var(--space-6)!important; padding-bottom: var(--space-6)!important; }
+
+/* Focus rings */
+a, button, .card, .phase-tile img{
+  outline-color: transparent;
+}
+a:focus-visible, button:focus-visible, .card:focus-visible{
+  box-shadow: var(--ring);
+  outline: none;
+  border-radius: 14px;
+}
+
+/* -----------------------------
+   Responsive tweaks
+------------------------------*/
+@media (min-width: 992px){
+  .hero-strip{ grid-template-columns: 1fr; }
+}
+
+/* -----------------------------
+   Reduced Motion
+------------------------------*/
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* Strong, white titles on cards */
+.card .card-title,
+.card .h6 {
+  color: #fff;
+}
+
+/* Push page content below fixed navbar */
+body { padding-top: clamp(56px, 7vh, 72px); }
+
+/* Hero strip: tidy, wrapping grid */
+.hero-strip{
+  --moonSize: clamp(120px, 22vw, 220px);   /* responsive image size */
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  align-content: start;
+  max-height: none;             /* let it flow naturally */
+}
+
+/* moon tile */
+.hero-moon{
+  width: 100%;
+  max-width: var(--moonSize);
+  margin: 0;
+  background: radial-gradient(180px 160px at 55% 45%, rgba(255,255,255,.08), rgba(124,140,255,.05) 60%, transparent 65%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: .75rem;
+  transition: transform .6s ease, box-shadow .6s ease;
+}
+
+/* ensure images don’t overflow and keep proportion */
+.hero-moon img{
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 6px);
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.45));
+}
+
+/* Larger screens: single column stack with sensible size */
+@media (min-width: 992px){
+  .hero-strip{
+    grid-template-columns: 1fr; /* stack vertically */
+    gap: 1rem;
+  }
+  .hero-moon{ max-width: clamp(160px, 30vh, 260px); }
+}
+
+/* Smooth slide */
+.navbar {
+  transition: transform .4s ease, backdrop-filter .3s ease, background-color .3s ease;
+}
+.navbar.is-hidden {
+  transform: translateY(-110%);
+}
+
+/* Moon-blue outline button (transparent by default) */
+.btn-moon{
+  --moon-blue-1: var(--accent-1, #9ad0ff);
+  --moon-blue-2: var(--accent-0, #7c8cff);
+
+  background: transparent !important;
+  color: var(--moon-blue-1) !important;
+  border: 1.5px solid var(--moon-blue-1) !important;
+  box-shadow: none !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+/* Invert on hover/active: fill with moon blue, dark text */
+.btn-moon:hover,
+.btn-moon:active{
+  background: linear-gradient(180deg, var(--moon-blue-1), var(--moon-blue-2)) !important;
+  color: #0a1020 !important;
+  border-color: var(--moon-blue-2) !important;
+  transform: translateY(-1px);
+}
+
+/* Accessible focus ring */
+.btn-moon:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 .2rem rgba(124,140,255,.35) !important;
+}
+
+/* Layering order (keep content above) */
+#hero .stars-layer { z-index: 0; }
+#hero .nebula-layer { z-index: 0; }
+#hero .hero-moon-bg { z-index: 1; }   /* behind content */
+#hero .container { z-index: 2; }
+
+/* Big background moon */
+.hero-moon-bg{
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-35%, -50%) rotate(-2deg);
+  width: min(1200px, 120vh);
+  aspect-ratio: 1 / 1;
+  background: url("assets/moon/full-moon.png") no-repeat center / contain;
+  opacity: .14;
+  pointer-events: none;
+
+  /* ✅ White shows, transparent hides */
+  -webkit-mask-image: radial-gradient(closest-side at 60% 50%, #fff 60%, transparent 85%);
+  mask-image: radial-gradient(closest-side at 60% 50%, #fff 60%, transparent 85%);
+
+  filter: drop-shadow(0 40px 120px rgba(0,0,0,.6));
+}
+
+/* Tune it on large desktops */
+@media (min-width: 1400px){
+  .hero-moon-bg{
+    transform: translate(-40%, -50%) rotate(-2deg);
+    opacity: .16;
+  }
+}
+
+/* On small screens keep it gentler */
+@media (max-width: 991.98px){
+  .hero-moon-bg{
+    width: min(90vw, 120vh);
+    transform: translate(-45%, -50%) rotate(-2deg);
+    opacity: .12;
+  }
+}
+
+/* Respect reduced motion users (no parallax depends on your JS) */
+@media (prefers-reduced-motion: reduce){
+  .hero-moon-bg{ transform: translate(-35%, -50%); }
+}

@@ -1,0 +1,296 @@
+/* =========================================================
+   Moon Phases — Gallery Styles (gallery.css)
+   ---------------------------------------------------------
+   - Cohesive with index.css night theme
+   - Filter buttons, card grid, modal polish
+   - A11y & reduced motion friendly
+   ========================================================= */
+
+/* -----------------------------
+   Variables (match landing)
+------------------------------*/
+:root{
+  --night-0:#000814;
+  --night-1:#001d3d;
+  --night-2:#0a2540;
+  --moon-0:#e6eef9;
+  --moon-1:#cdd8e6;
+  --accent-0:#7c8cff;
+  --accent-1:#9ad0ff;
+  --muted-80:rgba(255,255,255,.8);
+  --muted-60:rgba(255,255,255,.6);
+  --muted-30:rgba(255,255,255,.3);
+
+  --ring:0 0 0 .125rem rgba(124,140,255,.35);
+  --shadow-soft:0 10px 30px rgba(0,0,0,.35), 0 0 80px rgba(124,140,255,.08) inset;
+  --shadow-glow:0 0 0 1px rgba(255,255,255,.04), 0 20px 40px rgba(0,0,0,.45), 0 0 120px rgba(154,208,255,.10) inset;
+
+  --radius-lg:20px;
+  --radius-xl:28px;
+
+  --space-1:.5rem;
+  --space-2:1rem;
+  --space-3:1.5rem;
+  --space-4:2rem;
+  --space-5:3rem;
+  --space-6:4.5rem;
+}
+
+/* -----------------------------
+   Base / Background
+------------------------------*/
+html,body{
+  background: radial-gradient(1200px 800px at 70% -10%, rgba(124,140,255,.15), transparent 60%),
+              radial-gradient(900px 700px at 10% -20%, rgba(154,208,255,.12), transparent 55%),
+              linear-gradient(180deg, var(--night-0), var(--night-1) 65%, var(--night-2));
+  color: var(--moon-0);
+}
+.bg-night{ background: transparent; }
+.text-light{ color: var(--moon-0)!important; }
+.text-muted-80{ color: var(--muted-80)!important; }
+.border-muted-20{ border-color: rgba(255,255,255,.2)!important; }
+
+img{ max-width:100%; height:auto; display:block; }
+.rounded-4{ border-radius: var(--radius-xl)!important; }
+
+/* -----------------------------
+   Navbar
+------------------------------*/
+.navbar{
+  padding-top:.7rem; padding-bottom:.7rem;
+}
+.backdrop-blur{
+  backdrop-filter: saturate(140%) blur(8px);
+  background: rgba(10, 20, 40, .35);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.navbar .brand-title{ font-weight:700; letter-spacing:.4px; }
+
+/* -----------------------------
+   Decorative layers
+------------------------------*/
+.stars-layer, .nebula-layer{
+  position: fixed; inset:0; pointer-events:none; z-index:0;
+}
+.stars-layer{
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 80% 40%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 70%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,.7) 50%, transparent 51%);
+  background-repeat: repeat;
+  background-size: 600px 600px, 700px 700px, 800px 800px, 1000px 1000px, 1200px 1200px;
+  animation: twinkle 12s linear infinite;
+  opacity:.65;
+}
+.nebula-layer{
+  background:
+    radial-gradient(600px 300px at 20% 15%, rgba(124,140,255,.18), transparent 60%),
+    radial-gradient(700px 380px at 80% -10%, rgba(154,208,255,.15), transparent 65%);
+  mix-blend-mode: screen;
+  animation: drift 40s linear infinite;
+}
+@keyframes twinkle{
+  0%{ transform: translate3d(0,0,0); }
+  100%{ transform: translate3d(-10px,-20px,0); }
+}
+@keyframes drift{
+  0%{ transform: translate3d(0,0,0) scale(1); }
+  50%{ transform: translate3d(0,-5px,0) scale(1.02); }
+  100%{ transform: translate3d(0,0,0) scale(1); }
+}
+
+/* -----------------------------
+   Sections & Titles
+------------------------------*/
+.py-6{ padding-top: var(--space-6)!important; padding-bottom: var(--space-6)!important; }
+.section-title{
+  font-weight:800; letter-spacing:.3px;
+  text-shadow: 0 2px 24px rgba(124,140,255,.25);
+}
+
+/* -----------------------------
+   Filter Buttons Toolbar
+------------------------------*/
+.btn-moon{
+  --bs-btn-color:#0a1020;
+  --bs-btn-bg: linear-gradient(180deg, var(--accent-1), var(--accent-0));
+  --bs-btn-border-color: rgba(255,255,255,.1);
+  --bs-btn-hover-bg: linear-gradient(180deg, var(--accent-1), #6f7fff);
+  --bs-btn-hover-border-color: rgba(255,255,255,.2);
+  --bs-btn-focus-shadow-rgb: 124,140,255;
+  border:1px solid var(--bs-btn-border-color);
+  box-shadow: 0 8px 22px rgba(124,140,255,.25);
+}
+.btn-filter{
+  border:1px solid rgba(255,255,255,.2);
+  color: var(--moon-0);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  padding: .5rem .9rem;
+  border-radius: 999px;
+  transition: background .25s ease, border-color .25s ease, transform .2s ease;
+}
+.btn-filter:hover{ transform: translateY(-1px); border-color: rgba(154,208,255,.45); }
+.btn-filter:focus-visible{ outline: none; box-shadow: var(--ring); }
+.btn-filter.active{
+  border-color: rgba(154,208,255,.65);
+  background: linear-gradient(180deg, rgba(154,208,255,.25), rgba(124,140,255,.2));
+}
+
+/* -----------------------------
+   Gallery Grid Cards
+------------------------------*/
+#galleryGrid{ position: relative; z-index: 1; }
+
+.card.phase-card{
+  border:1px solid rgba(255,255,255,.08);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+  transition: transform .3s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.card.phase-card:hover{
+  transform: translateY(-6px);
+  border-color: rgba(154,208,255,.35);
+  box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 120px rgba(154,208,255,.12) inset;
+}
+
+.card .thumb{
+  position: relative;
+  overflow:hidden;
+}
+.card .thumb img{
+  width:100%; height:auto; display:block;
+  aspect-ratio: 4/3; object-fit: cover;
+  filter: contrast(1.05) saturate(1.02);
+  transition: transform .6s ease;
+}
+.card.phase-card:hover .thumb img{ transform: scale(1.03); }
+
+.card .card-body{
+  padding: 1rem 1rem 1.2rem;
+}
+.card .card-title{
+  font-weight:700; margin-bottom:.35rem;
+}
+.card .card-text{
+  color: var(--muted-80);
+}
+.badges{
+  display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.35rem;
+}
+.badge-soft{
+  border:1px solid rgba(255,255,255,.15);
+  color: var(--moon-0);
+  background: rgba(255,255,255,.06);
+  padding:.25rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+}
+
+/* keyboard focus on whole card link */
+a.card-link{
+  text-decoration: none;
+  display:block;
+  height:100%;
+  outline: none;
+}
+a.card-link:focus-visible{
+  box-shadow: var(--ring);
+  border-radius: 16px;
+}
+
+/* Empty state */
+#emptyState{ color: var(--muted-80); }
+
+/* -----------------------------
+   Modal
+------------------------------*/
+.bg-modal{
+  background: linear-gradient(180deg, rgba(4,10,22,.98), rgba(10,25,48,.98));
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.modal-content{ border-radius: var(--radius-xl); }
+.modal-header .modal-title{ font-weight:800; }
+.btn-close-white{
+  filter: invert(1) grayscale(100%); opacity:.85;
+}
+.modal-body img{
+  box-shadow: var(--shadow-glow);
+}
+.modal-footer .btn{
+  border-radius: 14px;
+}
+.modal-footer .btn:focus-visible{ box-shadow: var(--ring); outline:none; }
+
+/* Prev/Next emphasis */
+#prevBtn, #nextBtn{
+  min-width: 120px;
+}
+
+/* -----------------------------
+   Footer
+------------------------------*/
+footer{
+  position: relative; z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.2));
+}
+footer small{ color: var(--muted-60); }
+[data-year]::after{ content: attr(data-year); }
+
+/* -----------------------------
+   Utilities
+------------------------------*/
+.shadow-glow{ box-shadow: var(--shadow-glow); }
+
+/* -----------------------------
+   Reduced Motion
+------------------------------*/
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* Strong, white titles on cards */
+.card .card-title,
+.card .h6 {
+  color: #fff;
+}
+
+/* Push page content below fixed navbar */
+body { padding-top: clamp(56px, 7vh, 72px); }
+
+/* Moon-blue outline button (transparent by default) */
+.btn-moon{
+  --moon-blue-1: var(--accent-1, #9ad0ff);
+  --moon-blue-2: var(--accent-0, #7c8cff);
+
+  background: transparent !important;
+  color: var(--moon-blue-1) !important;
+  border: 1.5px solid var(--moon-blue-1) !important;
+  box-shadow: none !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+/* Invert on hover/active: fill with moon blue, dark text */
+.btn-moon:hover,
+.btn-moon:active{
+  background: linear-gradient(180deg, var(--moon-blue-1), var(--moon-blue-2)) !important;
+  color: #0a1020 !important;
+  border-color: var(--moon-blue-2) !important;
+  transform: translateY(-1px);
+}
+
+/* Accessible focus ring */
+.btn-moon:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 .2rem rgba(124,140,255,.35) !important;
+}

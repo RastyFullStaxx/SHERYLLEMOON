@@ -1,0 +1,201 @@
+[
+  {
+    "id": "new-moon",
+    "name": "New Moon",
+    "group": "key",
+    "short": "The Moon’s dark side faces Earth — nearly invisible in the sky.",
+    "long": "During the New Moon, the Moon lies between Earth and the Sun, so the sunlit half points away from us. Only faint earthshine may outline the disc.",
+    "day_range": "Day 0",
+    "fun_facts": [
+      "Solar eclipses are only possible at New Moon.",
+      "Rises and sets roughly with the Sun."
+    ],
+    "img": "assets/moon/new-moon.png",
+    "alt": "The dark New Moon faintly outlined against a starry night sky.",
+    "caption": "Nearly invisible — the Moon’s unlit face turns toward Earth.",
+    "is_key": true
+  },
+  {
+    "id": "waxing-crescent",
+    "name": "Waxing Crescent",
+    "group": "waxing",
+    "short": "A growing sliver of light appears on the right after New Moon.",
+    "long": "A few days after New Moon, sunlight illuminates a thin crescent on the right edge. Often the rest of the disc is dimly visible via earthshine.",
+    "day_range": "Days 1–6",
+    "fun_facts": [
+      "Great time to spot earthshine on the darker side.",
+      "Visible low in the west after sunset."
+    ],
+    "img": "assets/moon/waxing-crescent.png",
+    "alt": "A bright waxing crescent on the Moon’s right edge.",
+    "caption": "The first glow of light returns after darkness."
+  },
+  {
+    "id": "first-quarter",
+    "name": "First Quarter",
+    "group": "key",
+    "short": "Half of the Moon is illuminated — the right side shines.",
+    "long": "The Moon is one-quarter through its orbit. The straight terminator line reveals striking crater shadows and rugged relief.",
+    "day_range": "Days 7–8",
+    "fun_facts": [
+      "Also called the Half Moon.",
+      "Rises around noon and sets near midnight."
+    ],
+    "img": "assets/moon/first-quarter.png",
+    "alt": "Half-illuminated First Quarter Moon with crisp terminator.",
+    "caption": "A balance of light and shadow.",
+    "is_key": true
+  },
+  {
+    "id": "waxing-gibbous",
+    "name": "Waxing Gibbous",
+    "group": "waxing",
+    "short": "More than half of the Moon glows as it nears fullness.",
+    "long": "Sunlight brightens most of the disc nightly. The maria and bright crater rays stand out beautifully through binoculars.",
+    "day_range": "Days 9–13",
+    "fun_facts": [
+      "‘Gibbous’ means hump-backed.",
+      "Excellent for viewing lunar seas and ridges."
+    ],
+    "img": "assets/moon/waxing-gibbous.png",
+    "alt": "A bright waxing gibbous Moon with detailed crater textures.",
+    "caption": "Glowing and growing toward Full Moon."
+  },
+  {
+    "id": "full-moon",
+    "name": "Full Moon",
+    "group": "key",
+    "short": "The entire face reflects sunlight — bright and radiant.",
+    "long": "Earth sits between the Sun and Moon, revealing the full sunlit disc. Cultures worldwide name each Full Moon of the year.",
+    "day_range": "Days 14–15",
+    "fun_facts": [
+      "A lunar eclipse can only happen at Full Moon.",
+      "Appears highest and brightest all night."
+    ],
+    "img": "assets/moon/full-moon.png",
+    "alt": "A bright full Moon centered in a dark starry sky.",
+    "caption": "Brilliance at its peak — the Moon in full light.",
+    "is_key": true
+  },
+  {
+    "id": "waning-gibbous",
+    "name": "Waning Gibbous",
+    "group": "waning",
+    "short": "Light begins to fade from the right after Full Moon.",
+    "long": "Following Full Moon, the illuminated area slowly shrinks. The disc still looks large and luminous, rising late evening and visible after midnight.",
+    "day_range": "Days 16–20",
+    "fun_facts": [
+      "Great for pre-dawn moonlit walks.",
+      "Symbolizes reflection and gratitude in many traditions."
+    ],
+    "img": "assets/moon/waning-gibbous.png",
+    "alt": "A waning gibbous Moon with light receding from the right side.",
+    "caption": "Softly dimming as the cycle turns."
+  },
+  {
+    "id": "last-quarter",
+    "name": "Last Quarter",
+    "group": "key",
+    "short": "Half again, but the left side glows this time.",
+    "long": "Three-quarters through its orbit, the Moon shows a lit left half and a dark right — a mirror of the First Quarter.",
+    "day_range": "Days 21–22",
+    "fun_facts": [
+      "Also called the Third Quarter Moon.",
+      "Rises around midnight and sets near noon."
+    ],
+    "img": "assets/moon/last-quarter.png",
+    "alt": "Half-lit Last Quarter Moon glowing on the left side.",
+    "caption": "The counterpart to First Quarter as light wanes.",
+    "is_key": true
+  },
+  {
+    "id": "waning-crescent",
+    "name": "Waning Crescent",
+    "group": "waning",
+    "short": "A slender curve of light remains on the left.",
+    "long": "In the final days of the cycle, only a thin left-hand arc is illuminated, just before the Moon returns to New.",
+    "day_range": "Days 23–28",
+    "fun_facts": [
+      "Best viewed before sunrise in the eastern sky.",
+      "Marks closure and rest before a new cycle."
+    ],
+    "img": "assets/moon/waning-crescent.png",
+    "alt": "A thin waning crescent on the left edge of the lunar disc.",
+    "caption": "The final shimmer before the reset."
+  },
+  {
+    "id": "supermoon",
+    "name": "Supermoon",
+    "group": "special",
+    "short": "A Full Moon that appears larger and brighter at perigee.",
+    "long": "When a Full Moon coincides with the Moon’s closest approach to Earth, it can look up to 14% larger and noticeably brighter.",
+    "day_range": "Special Event",
+    "fun_facts": [
+      "Happens several times a year depending on orbital timing.",
+      "Great for dramatic horizon photos."
+    ],
+    "img": "assets/moon/supermoon.png",
+    "alt": "A large, bright Supermoon dominating the night sky.",
+    "caption": "Closer, brighter, and breathtaking."
+  },
+  {
+    "id": "micromoon",
+    "name": "Micromoon",
+    "group": "special",
+    "short": "A Full Moon that appears smaller at apogee.",
+    "long": "A Micromoon occurs when the Full Moon happens near the Moon’s farthest point from Earth, appearing slightly smaller and dimmer.",
+    "day_range": "Special Event",
+    "fun_facts": [
+      "Can look ~14% smaller than a Supermoon.",
+      "Subtle but noticeable to seasoned observers."
+    ],
+    "img": "assets/moon/micromoon.png",
+    "alt": "A smaller-looking Full Moon against a starry background.",
+    "caption": "Graceful and distant at apogee."
+  },
+  {
+    "id": "blood-moon",
+    "name": "Blood Moon",
+    "group": "special",
+    "short": "A total lunar eclipse tints the Moon red.",
+    "long": "During a total lunar eclipse, Earth’s shadow covers the Moon. Sunlight refracted through our atmosphere paints it copper to deep red.",
+    "day_range": "Special Event",
+    "fun_facts": [
+      "The same scattering that reddens sunsets colors the eclipsed Moon.",
+      "Every total lunar eclipse produces a Blood Moon."
+    ],
+    "img": "assets/moon/blood-moon.png",
+    "alt": "A deep red eclipsed Moon glowing in the dark.",
+    "caption": "Earth’s shadow casts a crimson veil."
+  },
+  {
+    "id": "blue-moon",
+    "name": "Blue Moon",
+    "group": "special",
+    "short": "An extra Full Moon — the second in a calendar month.",
+    "long": "A Blue Moon is a rare scheduling quirk, not a color change. Occasionally atmospheric dust can give the Moon a bluish tint, but the name is about timing.",
+    "day_range": "Special Event",
+    "fun_facts": [
+      "Occurs roughly every 2–3 years.",
+      "Inspired the phrase “once in a blue moon”."
+    ],
+    "img": "assets/moon/blue-moon.png",
+    "alt": "A bright full Moon with a subtle cool tint.",
+    "caption": "A rare rhythm break in the calendar."
+  },
+  {
+    "id": "about-orbit",
+    "name": "Orbit Diagram",
+    "group": "special",
+    "short": "An educational view of how phases arise from geometry.",
+    "long": "The Moon’s orbit around Earth and the Sun’s direction determine which fraction of the lunar surface is lit from our viewpoint — creating the phases.",
+    "day_range": "Illustration",
+    "fun_facts": [
+      "The Moon’s orbit is tilted ~5° relative to Earth’s orbit.",
+      "That tilt prevents eclipses every month."
+    ],
+    "img": "assets/moon/about-orbit.png",
+    "alt": "Diagram of the Moon orbiting Earth with sunlight direction.",
+    "caption": "The dance of light, shadow, and perspective."
+  }
+]
